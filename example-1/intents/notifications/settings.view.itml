@@ -1,0 +1,14 @@
+intent "Notifications Settings View"
+workflow:
+  if not session.authenticated:
+    → redirect("/login")
+  → render_html("""
+    <main>
+      <h1>Notificaciones</h1>
+      <form data-intent="/notifications/settings.update">
+        <label><input type="checkbox" name="mail" /> Email</label>
+        <label><input type="checkbox" name="push" /> Push</label>
+        <button>Guardar</button>
+      </form>
+    </main>
+  """)

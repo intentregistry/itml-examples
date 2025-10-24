@@ -1,0 +1,7 @@
+intent "Presence Update"
+inputs:
+  - online (boolean) required
+workflow:
+  if session.authenticated:
+    → db.update("User", { id: session.user.id }, { isOnline: online })
+  → return(status="ok")

@@ -1,0 +1,22 @@
+intent "Send Message"
+inputs:
+  - to (string) required
+  - body (string) required
+policies:
+  security:
+    capabilities: [ "db.write", "events.emit:socket", "notifications.push", "http.outbound", "secrets.read" ]
+workflow:
+  if to == "intentbot":
+    → apiKey := secrets.get("OPENAI_API_KEY")
+    → reply := http.post("https://api.openai.com/v1/chat/completions", {
+         headers: { "Authorization": "Bearer {apiKey}", "Content-Type":"application/json" },
+         body: { model: "gpt-4o-mini", messages: [ { role:"user", content: body } ] }
+       })
+    → events.emit "socket", payload: { to: session.user.id, message: reply.choices[0].message.content }
+    → db.insert("Message", { fromUserId: "intentbot", toUserId: session.user.id, body: reply.choices[0].message.content, sentAt: now() })
+    → return(status="ok")
+  else:
+    → db.insert("Message", { fromUserId: session.user.id, toUserId: to, body, sentAt: now() })
+    → events.emit "socket", payload: { to, message: body }
+    → notifications.push(userId=to, title="Nuevo mensaje", body=body)
+    → return(status="ok")

@@ -1,0 +1,22 @@
+name: Publish ITML Package
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*.*.*' ]
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install intent CLI
+        run: brew install intent
+      - name: Validate ITML
+        run: intent test
+      - name: Package
+        run: intent package
+      - name: Publish
+        env:
+          INTENT_TOKEN: ${{ secrets.INTENT_TOKEN }}
+        run: intent publish --tag latest

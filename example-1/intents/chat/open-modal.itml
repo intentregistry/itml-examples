@@ -1,0 +1,15 @@
+intent "Open Chat Modal"
+inputs:
+  - to (string) required
+workflow:
+  → render_html("""
+    <dialog id="chat">
+      <h3>Chat</h3>
+      <div id="chat-log"></div>
+      <form data-intent="/chat/send?to={to}">
+        <input name="body" placeholder="Escribe un mensaje..." />
+        <button>Enviar</button>
+      </form>
+    </dialog>
+    <script>document.getElementById('chat').showModal()</script>
+  """)

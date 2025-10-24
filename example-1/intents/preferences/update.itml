@@ -1,0 +1,11 @@
+intent "Preferences Update"
+inputs:
+  - locale (string)
+  - country (string)
+  - currency (string)
+workflow:
+  if not session.authenticated:
+    → redirect("/login")
+  → db.update("User", { id: session.user.id }, { locale, country, currency })
+  → i18n.set_locale(locale)
+  → redirect("/preferences")

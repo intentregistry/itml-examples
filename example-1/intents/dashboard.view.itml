@@ -1,0 +1,38 @@
+intent "Dashboard"
+context:
+  layout: "../layouts/app.layout.itml"
+workflow:
+  if session.authenticated:
+    → me := db.get("User", { id: session.user.id })
+    → users := db.select("User", orderBy="name")
+    → render_html("""
+      <main>
+        <section class="hero"><h1>¡Hola {me.name}!</h1><div class="sparkles"></div></section>
+        <section class="users">
+          <h2>Usuarios</h2>
+          <ul>
+            {for u in users}
+              <li>
+                <a href="/users/{u.id}">{u.name or 'IntentBot' if u.name==null}</a>
+                <span class="{u.isOnline ? 'online':'offline'}"></span>
+                <button data-intent="/chat/open?to={u.id}">💬</button>
+              </li>
+            {/for}
+            <li><a href="/users/intentbot">IntentBot</a> <button data-intent="/chat/open?to=intentbot">🤖</button></li>
+          </ul>
+        </section>
+      </main>
+    """)
+    → return(status="ok")
+  else:
+    → render_html("""
+      <main>
+        <section class="public">
+          <h1>Bienvenido a Intexample</h1>
+          <p>Explora recursos públicos.</p>
+          <a class="btn" href="/login">Login</a>
+          <a class="btn primary" href="/signup">Sign up</a>
+        </section>
+      </main>
+    """)
+    → return(status="ok")

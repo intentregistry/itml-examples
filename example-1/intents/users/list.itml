@@ -1,0 +1,13 @@
+intent "List Users"
+workflow:
+  → users := db.select("User", { fields: ["id","name","isOnline","avatarUrl"] })
+  → render_html("""
+    <main><h1>Usuarios</h1>
+      <ul>
+        {for u in users}
+          <li><a href="/users/{u.id}">{u.name}</a> <span class="{u.isOnline?'online':'offline'}"></span></li>
+        {/for}
+        <li><a href="/users/intentbot">IntentBot</a></li>
+      </ul>
+    </main>
+  """)

@@ -1,0 +1,14 @@
+intent "Signup Request"
+context:
+  layout: "../../layouts/app.layout.itml"
+inputs:
+  - email (string) required
+  - acceptTerms (boolean) required
+workflow:
+  if not acceptTerms:
+    → render_html("<main><h1>Sign up</h1><p>Debes aceptar T&C</p></main>")
+    → return(status="error", data={ reason: "TERMS_REQUIRED" })
+  → token := security.create_token(kind="email_verification", ttl="15m", claims={ email })
+  → email.send(to=email, template="verify", vars={ link: "/verify?token={token}" })
+  → render_html("<main><h1>Revisa tu email</h1><p>Te enviamos un enlace de verificación.</p></main>")
+  → return(status="ok")

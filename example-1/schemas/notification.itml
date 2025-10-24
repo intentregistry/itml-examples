@@ -1,0 +1,9 @@
+schema "Notification"
+types:
+  id: uuid
+  userId: uuid
+  type: string
+  title: string
+  body: string
+  createdAt: datetime
+  read: boolean

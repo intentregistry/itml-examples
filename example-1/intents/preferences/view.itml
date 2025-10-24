@@ -1,0 +1,16 @@
+intent "Preferences View"
+workflow:
+  if not session.authenticated:
+    → redirect("/login")
+  → me := db.get("User", { id: session.user.id })
+  → render_html("""
+    <main>
+      <h1>Preferencias</h1>
+      <form data-intent="/preferences/update">
+        <label>Idioma <input name="locale" value="{me.locale or 'es-ES'}" /></label>
+        <label>País   <input name="country" value="{me.country}" /></label>
+        <label>Moneda <input name="currency" value="{me.currency or 'EUR'}" /></label>
+        <button>Guardar</button>
+      </form>
+    </main>
+  """)

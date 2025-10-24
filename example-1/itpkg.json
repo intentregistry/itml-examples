@@ -1,0 +1,7 @@
+{
+  "name": "itml-example-1",
+  "version": "0.1.0",
+  "author": "Sergio Pulido",
+  "description": "ITML Example 1 - app demo ITML (auth, dashboard, chat, multi-idioma)",
+  "entry": "project.app.itml"
+}

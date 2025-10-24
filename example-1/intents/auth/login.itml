@@ -1,0 +1,16 @@
+intent "Login"
+context:
+  layout: "../../layouts/app.layout.itml"
+inputs:
+  - email (string)
+  - password (string)
+  - provider (enum: email|google|github) default="email"
+workflow:
+  if provider == "email":
+    → auth.verify_password(email, password)
+  else:
+    → auth.oauth(provider)
+  if not session.authenticated:
+    → render_html("<main><h1>Login</h1><form>...</form><div>Google | GitHub</div></main>")
+    → return(status="awaiting_input")
+  → redirect("/")

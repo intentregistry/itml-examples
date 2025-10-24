@@ -1,0 +1,22 @@
+schema "User"
+types:
+  id: uuid
+  email: string
+  name: string
+  lastName: string
+  organization: string
+  bio: string
+  birthDate: datetime
+  country: string
+  languages: list<string>
+  interests: list<string>
+  avatarUrl: string
+  currency: string
+  locale: string
+  createdAt: datetime
+  updatedAt: datetime
+  isActive: boolean
+  isOnline: boolean
+rules:
+  - email must match /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+  - email must be unique

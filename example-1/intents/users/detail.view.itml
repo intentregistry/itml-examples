@@ -1,0 +1,18 @@
+intent "User Detail"
+inputs:
+  - id (string) required
+workflow:
+  if id == "intentbot":
+    → render_html("<main><h1>IntentBot 🤖</h1><p>Asistente IA conectado a GPT.</p></main>")
+    → return(status="ok")
+  → u := db.get("User", { id })
+  → render_html("""
+    <main>
+      <h1>{u.name} {u.lastName}</h1>
+      <p><strong>Organización:</strong> {u.organization}</p>
+      <p><strong>País:</strong> {u.country}</p>
+      <p><strong>Idiomas:</strong> {u.languages?.join(', ')}</p>
+      <!-- El email NO se muestra por privacidad -->
+      <button data-intent="/chat/open?to={u.id}">Enviar mensaje</button>
+    </main>
+  """)

@@ -1,0 +1,29 @@
+app "ITML Example 1"
+version: 0.1
+author: "Sergio Pulido"
+
+imports:
+  - ./schemas/user.itml as user
+  - ./schemas/message.itml as msg
+  - ./schemas/notification.itml as notif
+  - ./policies/security.itml as sec
+  - ./layouts/app.layout.itml as layout
+
+routes:
+  /: "./intents/dashboard.view.itml"
+  /login: "./intents/auth/login.itml"
+  /signup: "./intents/auth/signup.request.itml"
+  /verify: "./intents/auth/verify-email.itml"
+  /complete: "./intents/auth/signup.complete.itml"
+  /users: "./intents/users/list.itml"
+  /users/:id: "./intents/users/detail.view.itml"
+  /profile: "./intents/profile/view.itml"
+  /preferences: "./intents/preferences/view.itml"
+  /notifications: "./intents/notifications/settings.view.itml"
+  /security: "./intents/security/change-password.itml"
+
+policies:
+  security:
+    include: sec.defaults
+  energy:
+    mode: "optimize-render"

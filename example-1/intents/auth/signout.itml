@@ -1,0 +1,4 @@
+intent "Signout"
+workflow:
+  → session.logout()
+  → redirect("/login")

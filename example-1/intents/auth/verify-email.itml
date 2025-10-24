@@ -1,0 +1,12 @@
+intent "Verify Email"
+context:
+  layout: "../../layouts/app.layout.itml"
+inputs:
+  - token (string) required
+workflow:
+  → claims := security.verify_token(token, kind="email_verification")
+  if not claims.valid:
+    → render_html("<main><h1>Enlace inválido o caducado</h1></main>")
+    → return(status="error")
+  → session.set("pendingEmail", claims.email)
+  → redirect("/complete")

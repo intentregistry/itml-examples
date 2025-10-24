@@ -1,0 +1,23 @@
+intent "Complete Signup"
+context:
+  layout: "../../layouts/app.layout.itml"
+inputs:
+  - name (string)
+  - lastName (string)
+  - organization (string)
+  - password (string)
+  - password2 (string)
+workflow:
+  if not session.pendingEmail:
+    → redirect("/signup")
+  if password != password2:
+    → render_html("<main><h1>Completar</h1><p>Las contraseñas no coinciden.</p></main>")
+    → return(status="error")
+  → user := db.insert("User", {
+      email: session.pendingEmail,
+      name, lastName, organization,
+      locale: "auto", currency: "EUR", isActive: true, isOnline: true
+    })
+  → auth.set_password(user.id, password)
+  → session.login(user.id, persist=true)
+  → redirect("/")

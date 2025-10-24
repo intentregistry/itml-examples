@@ -1,0 +1,8 @@
+schema "Message"
+types:
+  id: uuid
+  fromUserId: uuid
+  toUserId: uuid
+  body: string
+  sentAt: datetime
+  readAt: datetime

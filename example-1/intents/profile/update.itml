@@ -1,0 +1,17 @@
+intent "Profile Update"
+inputs:
+  - name (string)
+  - lastName (string)
+  - bio (string)
+  - birthDate (datetime)
+  - country (string)
+  - languages (string)
+  - interests (string)
+workflow:
+  if not session.authenticated:
+    → redirect("/login")
+  → db.update("User", { id: session.user.id }, {
+      name, lastName, bio, birthDate, country,
+      languages: languages?.split(","), interests: interests?.split(",")
+    })
+  → redirect("/profile")

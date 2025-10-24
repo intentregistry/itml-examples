@@ -1,0 +1,9 @@
+intent "Notifications Settings Update"
+inputs:
+  - mail (boolean)
+  - push (boolean)
+workflow:
+  if not session.authenticated:
+    → redirect("/login")
+  → db.upsert("NotificationSettings", { userId: session.user.id }, { mail, push })
+  → redirect("/notifications")

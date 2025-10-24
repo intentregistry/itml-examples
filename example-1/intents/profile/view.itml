@@ -1,0 +1,20 @@
+intent "Profile View"
+workflow:
+  if not session.authenticated:
+    → redirect("/login")
+  → me := db.get("User", { id: session.user.id })
+  → render_html("""
+    <main>
+      <h1>Perfil</h1>
+      <form data-intent="/profile/update">
+        <input name="name" value="{me.name}" />
+        <input name="lastName" value="{me.lastName}" />
+        <textarea name="bio">{me.bio}</textarea>
+        <input name="birthDate" value="{me.birthDate}" />
+        <input name="country" value="{me.country}" />
+        <input name="languages" value="{me.languages?.join(',')}" />
+        <input name="interests" value="{me.interests?.join(',')}" />
+        <button>Guardar</button>
+      </form>
+    </main>
+  """)

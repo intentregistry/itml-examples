@@ -1,0 +1,25 @@
+policy "Security Defaults"
+policies:
+  security:
+    capabilities:
+      - "ui.render"
+      - "db.read"
+      - "db.write"
+      - "events.emit:socket"
+      - "notifications.push"
+      - "email.send"
+      - "http.outbound"
+      - "secrets.read"
+    network:
+      outbound:
+        allow:
+          - "api.openai.com:443"
+          - "smtp.sendmail.local:587"
+          - "push.gateway.local:443"
+    secrets:
+      allow:
+        - "DB_URL"
+        - "OPENAI_API_KEY"
+        - "SMTP_API_KEY"
+    pii:
+      export: "deny"

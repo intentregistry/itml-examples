@@ -1,0 +1,21 @@
+component "Navbar Auth"
+inputs:
+  - appName (string) required
+  - user (map<string,any>) required
+workflow:
+  → render_html("""
+    <header class="nav">
+      <div class="left"><img src="/logo.svg" alt="logo"/><span> {appName} </span></div>
+      <div class="right">
+        <div class="avatar-menu">
+          <img class="avatar" src="{user.avatarUrl}" alt="avatar"/>
+          <div class="dropdown">
+            <a href="/profile">Ver perfil</a>
+            <a href="/notifications">Ver notificaciones</a>
+            <a href="/preferences">Preferencias</a>
+            <form method="post" action="/security?intent=signout"><button>Sign out</button></form>
+          </div>
+        </div>
+      </div>
+    </header>
+  """)

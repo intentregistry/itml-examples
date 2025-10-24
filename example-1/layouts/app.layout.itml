@@ -1,0 +1,19 @@
+layout "App Layout"
+version: 0.1
+i18n: true
+theme:
+  palette: neutral
+  contrast: aa
+context:
+  provides:
+    - session
+    - locale: "auto"
+    - theme: "light"
+policies:
+  security:
+    capabilities: [ "ui.render" ]
+workflow:
+  if session.authenticated:
+    → render(@components/navbar.auth, { appName: "Intexample", user: session.user })
+  else:
+    → render(@components/navbar.public, { appName: "Intexample" })

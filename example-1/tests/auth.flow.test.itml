@@ -1,0 +1,7 @@
+tests:
+  case "signup then complete":
+    given:
+      email: "test@example.com"
+      acceptTerms: true
+    expect:
+      status: "ok"
