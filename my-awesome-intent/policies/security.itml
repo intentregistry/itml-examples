@@ -1,0 +1,8 @@
+security:
+  network:
+    outbound:
+      deny: ["*"]
+      allow: []
+  filesystem:
+    read: ["intents/**", "policies/**"]
+    write: []

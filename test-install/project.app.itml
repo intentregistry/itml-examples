@@ -1,0 +1,7 @@
+app "test-install"
+version: "0.1.0"
+description: "A new intent application"
+
+routes:
+  - path: "/"
+    intent: "hello"

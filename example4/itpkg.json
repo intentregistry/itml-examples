@@ -1,0 +1,31 @@
+{
+  "name": "@scope/example4",
+  "version": "0.1.0",
+  "description": "Intent package for example4",
+  "entry": "project.app.itml",
+  "type": "app",
+  "itmlVersion": "0.1",
+  "capabilities": [
+    "ui.render",
+    "http.outbound"
+  ],
+  "policies": {
+    "energy": {
+      "mode": "balanced"
+    },
+    "privacy": {
+      "pii": {
+        "export": "deny"
+      }
+    },
+    "security": {
+      "network": {
+        "outbound": {
+          "deny": [
+            "*"
+          ]
+        }
+      }
+    }
+  }
+}

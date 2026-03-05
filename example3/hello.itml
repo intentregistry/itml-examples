@@ -1,0 +1,6 @@
+intent "Hola Mundo"
+inputs:
+  - name (string) default="Mundo"
+workflow:
+  → log("Hola {name}")
+  → return(status="ok")

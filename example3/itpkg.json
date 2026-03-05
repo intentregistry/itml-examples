@@ -1,0 +1,27 @@
+{
+  "name": "@scope/example3",
+  "version": "0.1.0",
+  "description": "Intent package for example3",
+  "type": "lib",
+  "itmlVersion": "0.1",
+  "capabilities": [],
+  "policies": {
+    "energy": {
+      "mode": "balanced"
+    },
+    "privacy": {
+      "pii": {
+        "export": "deny"
+      }
+    },
+    "security": {
+      "network": {
+        "outbound": {
+          "deny": [
+            "*"
+          ]
+        }
+      }
+    }
+  }
+}
